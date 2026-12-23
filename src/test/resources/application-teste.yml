@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:transferflow_teste;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    open-in-view: false
+
+    hibernate:
+      ddl-auto: create-drop
+
+    show-sql: false
+
+  h2:
+    console:
+      enabled: false
+
+springdoc:
+  api-docs:
+    enabled: false
+
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    root: WARN
+    com.transferflow: INFO

@@ -1,0 +1,85 @@
+spring:
+  application:
+    name: transferflow-api
+
+  profiles:
+    default: local
+
+  datasource:
+    url: jdbc:h2:mem:transferflow;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+    hikari:
+      pool-name: TransferFlowPool
+      minimum-idle: 1
+      maximum-pool-size: 5
+      connection-timeout: 30000
+
+  jpa:
+    open-in-view: false
+
+    hibernate:
+      ddl-auto: none
+
+    properties:
+      hibernate:
+        format_sql: false
+        jdbc:
+          time_zone: UTC
+
+  h2:
+    console:
+      enabled: false
+
+  jackson:
+    time-zone: America/Sao_Paulo
+
+    serialization:
+      write-dates-as-timestamps: false
+
+    deserialization:
+      fail-on-unknown-properties: true
+
+  mvc:
+    throw-exception-if-no-handler-found: true
+
+server:
+  port: ${PORT:8080}
+
+  shutdown: graceful
+
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  api-docs:
+    enabled: false
+    path: /v3/api-docs
+
+  swagger-ui:
+    enabled: false
+    path: /swagger-ui.html
+
+transferflow:
+  fuso-horario: America/Sao_Paulo
+
+logging:
+  level:
+    root: INFO
+    com.transferflow: INFO
+    org.hibernate.SQL: WARN
