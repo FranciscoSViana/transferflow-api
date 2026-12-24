@@ -1,0 +1,299 @@
+name: TransferFlow Backend CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  JAVA_VERSION: '11'
+  JAVA_DISTRIBUTION: temurin
+  MINIMUM_TESTS: '467'
+  IMAGE_NAME: transferflow-api:ci
+  TZ: America/Sao_Paulo
+
+jobs:
+  backend-ci:
+    name: Build, testes e homologação Docker
+
+    runs-on: ubuntu-24.04
+
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout do código-fonte
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configurar Java 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+
+      - name: Preparar Maven Wrapper
+        run: |
+          set -euo pipefail
+
+          chmod +x mvnw
+
+          java -version
+          ./mvnw --version
+
+      - name: Validar estrutura do projeto
+        run: |
+          set -euo pipefail
+
+          required_files=(
+            "pom.xml"
+            "mvnw"
+            "mvnw.cmd"
+            ".mvn/wrapper/maven-wrapper.properties"
+            "Dockerfile"
+            ".dockerignore"
+            "scripts/ci/smoke-test.sh"
+            "src/main/resources/application.yml"
+            "src/main/resources/application-docker.yml"
+          )
+
+          for file in "${required_files[@]}"; do
+            if [[ ! -s "$file" ]]; then
+              echo "::error::Arquivo ausente ou vazio: $file"
+              exit 1
+            fi
+
+            echo "Arquivo validado: $file"
+          done
+
+          empty_files="$(find src -type f -name '*.java' -empty)"
+
+          if [[ -n "$empty_files" ]]; then
+            echo "::error::Arquivos Java vazios encontrados."
+            echo "$empty_files"
+            exit 1
+          fi
+
+          if grep -q $'\r' mvnw; then
+            echo "::error::Maven Wrapper deve utilizar LF."
+            exit 1
+          fi
+
+          bash -n scripts/ci/smoke-test.sh
+
+      - name: Executar build e testes automatizados
+        run: |
+          set -euo pipefail
+
+          ./mvnw \
+            --batch-mode \
+            --no-transfer-progress \
+            clean verify
+
+      - name: Validar baseline de testes
+        run: |
+          set -euo pipefail
+
+          python3 <<'PY'
+          import os
+          import pathlib
+          import xml.etree.ElementTree as ET
+
+          directory = pathlib.Path(
+              "target/surefire-reports"
+          )
+
+          reports = sorted(
+              directory.glob("TEST-*.xml")
+          )
+
+          if not reports:
+              raise SystemExit(
+                  "Nenhum relatório Surefire encontrado."
+              )
+
+          totals = {
+              "tests": 0,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+          }
+
+          for report in reports:
+              root = ET.parse(report).getroot()
+
+              for key in totals:
+                  totals[key] += int(
+                      root.attrib.get(key, "0")
+                  )
+
+          minimum = int(
+              os.environ["MINIMUM_TESTS"]
+          )
+
+          print(f"Suítes: {len(reports)}")
+
+          for key, value in totals.items():
+              print(f"{key}: {value}")
+
+          if totals["tests"] < minimum:
+              raise SystemExit(
+                  f"Baseline inferior a {minimum} testes."
+              )
+
+          for key in ("failures", "errors", "skipped"):
+              if totals[key] != 0:
+                  raise SystemExit(
+                      f"Resultado inválido: {key}={totals[key]}"
+                  )
+
+          summary = pathlib.Path(
+              os.environ["GITHUB_STEP_SUMMARY"]
+          )
+
+          with summary.open(
+              "a",
+              encoding="utf-8"
+          ) as output:
+              output.write(
+                  "## Testes automatizados\n\n"
+              )
+              output.write(
+                  "| Indicador | Resultado |\n"
+                  "|---|---:|\n"
+              )
+              output.write(
+                  f"| Suítes | {len(reports)} |\n"
+              )
+              output.write(
+                  f"| Testes | {totals['tests']} |\n"
+              )
+              output.write(
+                  f"| Falhas | {totals['failures']} |\n"
+              )
+              output.write(
+                  f"| Erros | {totals['errors']} |\n"
+              )
+              output.write(
+                  f"| Ignorados | {totals['skipped']} |\n"
+              )
+
+          print("Baseline de testes aprovado.")
+          PY
+
+      - name: Validar artefatos e cobertura
+        run: |
+          set -euo pipefail
+
+          test -s target/transferflow-api-0.0.1-SNAPSHOT.jar
+          test -s target/site/jacoco/index.html
+          test -s target/site/jacoco/jacoco.xml
+
+          sha256sum \
+            target/transferflow-api-0.0.1-SNAPSHOT.jar \
+            > target/jar-sha256.txt
+
+          cat target/jar-sha256.txt
+
+      - name: Publicar relatórios de testes
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-reports
+          path: target/surefire-reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Publicar relatório JaCoCo
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-jacoco-report
+          path: target/site/jacoco/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publicar JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-jar
+          path: |
+            target/transferflow-api-0.0.1-SNAPSHOT.jar
+            target/jar-sha256.txt
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Validar Docker Engine
+        run: |
+          set -euo pipefail
+
+          docker version
+
+          platform="$(docker info --format '{{.OSType}}')"
+
+          if [[ "$platform" != "linux" ]]; then
+            echo "::error::Docker Engine deve utilizar Linux."
+            exit 1
+          fi
+
+      - name: Construir imagem Docker
+        run: |
+          set -euo pipefail
+
+          mkdir -p target/ci
+
+          docker build \
+            --progress=plain \
+            --target runtime \
+            --tag "$IMAGE_NAME" \
+            --file Dockerfile \
+            . 2>&1 | tee target/ci/docker-build.log
+
+          docker image inspect "$IMAGE_NAME" \
+            > target/ci/docker-image-inspect.json
+
+      - name: Executar smoke tests
+        run: |
+          set -euo pipefail
+
+          bash scripts/ci/smoke-test.sh
+
+      - name: Publicar evidências Docker
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-docker-evidence
+          path: target/ci/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Consolidar resultado
+        if: ${{ success() }}
+        run: |
+          {
+            echo ""
+            echo "## Homologação Docker"
+            echo ""
+            echo "- Build Docker aprovado."
+            echo "- Smoke tests aprovados."
+            echo "- Java 11 validado."
+            echo "- Relatórios publicados."
+            echo "- Nenhum deploy externo realizado."
+          } >> "$GITHUB_STEP_SUMMARY"

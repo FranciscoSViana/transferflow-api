@@ -1,0 +1,77 @@
+# Controle de versao
+.git
+.gitignore
+.gitattributes
+
+# GitHub Actions
+.github
+
+# Compilacao local
+target
+out
+build
+dist
+
+# IntelliJ IDEA
+.idea
+**/*.iml
+**/*.iws
+**/*.ipr
+
+# Eclipse
+.project
+.classpath
+.settings
+
+# Visual Studio Code
+.vscode
+
+# NetBeans
+nbproject
+nbbuild
+nbdist
+
+# Arquivos compilados
+**/*.class
+
+# Logs
+logs
+**/*.log
+
+# Arquivos temporarios
+**/*.tmp
+**/*.bak
+**/*.swp
+
+# Variaveis sensiveis
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Certificados e chaves
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks
+
+# Sistema operacional
+**/.DS_Store
+**/Thumbs.db
+
+# Documentacao
+docs
+README.md
+HELP.md
+
+# Relatorios locais
+**/transferflow-b*.txt
+
+# Arquivos de infraestrutura desnecessarios no build
+compose.yml
+compose.yaml
+docker-compose.yml
+docker-compose.yaml
+
+# Maven Wrapper para Windows
+mvnw.cmd
