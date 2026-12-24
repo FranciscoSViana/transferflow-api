@@ -6,6 +6,7 @@ import com.transferflowapi.transfer.domain.valueobject.AccountNumber;
 import com.transferflowapi.transfer.domain.valueobject.TransferAmount;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.Objects;
@@ -79,6 +80,86 @@ public final class TransferSchedule {
                 destinationAccount,
                 transferAmount,
                 feeAmount,
+                transferDate,
+                scheduleDate
+        );
+    }
+
+    public static TransferSchedule restore(
+            UUID id,
+            AccountNumber sourceAccount,
+            AccountNumber destinationAccount,
+            TransferAmount transferAmount,
+            BigDecimal feeAmount,
+            LocalDate transferDate,
+            LocalDate scheduleDate
+    ) {
+
+        Objects.requireNonNull(
+                id,
+                "O identificador do agendamento é obrigatório."
+        );
+
+        validateAccounts(
+                sourceAccount,
+                destinationAccount
+        );
+
+        Objects.requireNonNull(
+                transferAmount,
+                "O valor da transferência é obrigatório."
+        );
+
+        Objects.requireNonNull(
+                feeAmount,
+                "O valor histórico da taxa é obrigatório."
+        );
+
+        Objects.requireNonNull(
+                transferDate,
+                "A data da transferência é obrigatória."
+        );
+
+        Objects.requireNonNull(
+                scheduleDate,
+                "A data de agendamento é obrigatória."
+        );
+
+        if (feeAmount.signum() < 0) {
+            throw new InvalidTransferException(
+                    "O valor histórico da taxa não pode ser negativo."
+            );
+        }
+
+        if (feeAmount.scale() > 2) {
+            throw new InvalidTransferException(
+                    "A taxa deve possuir no máximo duas casas decimais."
+            );
+        }
+
+        if (feeAmount.compareTo(
+                new BigDecimal("99999999999999999.99")
+        ) > 0) {
+            throw new InvalidTransferException(
+                    "O valor histórico da taxa excede o limite permitido."
+            );
+        }
+
+        if (transferDate.isBefore(scheduleDate)) {
+            throw new InvalidTransferException(
+                    "A data da transferência não pode ser anterior ao agendamento."
+            );
+        }
+
+        return new TransferSchedule(
+                id,
+                sourceAccount,
+                destinationAccount,
+                transferAmount,
+                feeAmount.setScale(
+                        2,
+                        RoundingMode.UNNECESSARY
+                ),
                 transferDate,
                 scheduleDate
         );

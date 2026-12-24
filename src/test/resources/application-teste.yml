@@ -27,4 +27,6 @@ springdoc:
 logging:
   level:
     root: WARN
-    com.transferflow: INFO
+    com.transferflowapi: INFO
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: OFF

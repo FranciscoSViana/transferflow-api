@@ -44,6 +44,17 @@ spring:
 
   mvc:
     throw-exception-if-no-handler-found: true
+    static-path-pattern: /assets/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+  endpoint:
+    health:
+      show-details: never
 
 server:
   port: ${PORT:8080}
@@ -56,17 +67,15 @@ server:
     include-stacktrace: never
     include-exception: false
 
-management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info
-
-  endpoint:
-    health:
-      show-details: never
-
 springdoc:
+  paths-to-match:
+    - /api/v1/**
+
+  packages-to-scan:
+    - com.transferflowapi.transfer.infrastructure.adapter.input.rest.controller
+
+  override-with-generic-response: false
+
   api-docs:
     enabled: false
     path: /v3/api-docs
@@ -78,8 +87,16 @@ springdoc:
 transferflow:
   fuso-horario: America/Sao_Paulo
 
+  cors:
+    allowed-origins: ${TRANSFERFLOW_CORS_ALLOWED_ORIGINS:http://localhost:4200}
+
 logging:
+  charset:
+    console: UTF-8
+    file: UTF-8
+
   level:
     root: INFO
-    com.transferflow: INFO
+    com.transferflowapi: INFO
     org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: OFF
