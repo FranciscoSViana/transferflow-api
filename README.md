@@ -490,3 +490,26 @@ A origem padrão autorizada pelo CORS é:
 
 - GitHub: https://github.com/FranciscoSViana
 - LinkedIn: https://www.linkedin.com/in/franciscovianadev/
+
+## Consolidação da entrega
+
+A baseline integrada do TransferFlow contempla:
+
+| Componente | Testes aprovados |
+|---|---:|
+| Backend | 467 |
+| Frontend | 521 |
+| Total | 988 |
+
+Para execução integrada com o frontend Docker na porta 4201,
+configurar a variável de ambiente:
+
+    TRANSFERFLOW_CORS_ALLOWED_ORIGINS=http://localhost:4200,http://localhost:4201
+
+Documentação complementar:
+
+- [Entrega final](docs/FINAL-DELIVERY.md)
+- [Segurança e riscos residuais](docs/SECURITY.md)
+
+O projeto destina-se à avaliação técnica em ambiente controlado.
+A homologação funcional não constitui certificação de segurança.
