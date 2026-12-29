@@ -13,6 +13,9 @@ import java.util.Objects;
 )
 public final class ApiErrorResponse {
 
+    private static final String REQUIRED_ERROR_CODE_MESSAGE =
+            "O código do erro é obrigatório.";
+
     @Schema(
             description = "Identificador do tipo de problema.",
             example = "urn:transferflow:error:validation-error",
@@ -85,7 +88,7 @@ public final class ApiErrorResponse {
     ) {
         Objects.requireNonNull(
                 errorCode,
-                "O código do erro é obrigatório."
+                REQUIRED_ERROR_CODE_MESSAGE
         );
 
         Objects.requireNonNull(
@@ -120,7 +123,7 @@ public final class ApiErrorResponse {
     ) {
         Objects.requireNonNull(
                 errorCode,
-                "O código do erro é obrigatório."
+                REQUIRED_ERROR_CODE_MESSAGE
         );
 
         return new ApiErrorResponse(
@@ -155,7 +158,7 @@ public final class ApiErrorResponse {
     ) {
         Objects.requireNonNull(
                 errorCode,
-                "O código do erro é obrigatório."
+                REQUIRED_ERROR_CODE_MESSAGE
         );
 
         return new ApiErrorResponse(

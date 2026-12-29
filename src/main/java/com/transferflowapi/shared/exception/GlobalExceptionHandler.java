@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
 public class GlobalExceptionHandler
         extends ResponseEntityExceptionHandler {
 
-    private static final Logger LOGGER =
+    private static final Logger ERROR_LOGGER =
             LoggerFactory.getLogger(
                     GlobalExceptionHandler.class
             );
@@ -292,7 +292,7 @@ public class GlobalExceptionHandler
             Exception exception,
             HttpStatus status
     ) {
-        LOGGER.error(
+        ERROR_LOGGER.error(
                 "Falha interna durante o processamento HTTP. "
                         + "status={}, exceptionType={}",
                 status.value(),

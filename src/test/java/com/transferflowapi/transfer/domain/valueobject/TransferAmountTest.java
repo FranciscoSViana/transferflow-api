@@ -9,6 +9,8 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.math.BigDecimal;
 
+import java.util.function.Predicate;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Valor monetário da transferência")
@@ -80,16 +82,19 @@ class TransferAmountTest {
         TransferAmount third =
                 new TransferAmount(new BigDecimal("200.00"));
 
+        Predicate<Object> equality = first::equals;
+
         assertAll(
-                () -> assertEquals(first, first),
-                () -> assertEquals(first, second),
+                () -> assertTrue(equality.test(first)),
+                () -> assertTrue(equality.test(second)),
+                () -> assertEquals(second, first),
                 () -> assertEquals(
                         first.hashCode(),
                         second.hashCode()
                 ),
-                () -> assertNotEquals(first, third),
-                () -> assertNotEquals(first, null),
-                () -> assertNotEquals(first, "100.00")
+                () -> assertFalse(equality.test(third)),
+                () -> assertFalse(equality.test(null)),
+                () -> assertFalse(equality.test("100.00"))
         );
     }
 }

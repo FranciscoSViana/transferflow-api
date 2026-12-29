@@ -14,6 +14,8 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 
+import java.util.function.Predicate;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Agendamento de transferências financeiras")
@@ -317,14 +319,38 @@ class TransferScheduleTest {
         TransferSchedule first = createValidSchedule();
         TransferSchedule second = createValidSchedule();
 
+        TransferSchedule restored = TransferSchedule.restore(
+                first.getId(),
+                first.getSourceAccount(),
+                first.getDestinationAccount(),
+                first.getTransferAmount(),
+                first.getFeeAmount(),
+                first.getTransferDate(),
+                first.getScheduleDate()
+        );
+
+        Predicate<Object> equality = first::equals;
+
         assertAll(
-                () -> assertEquals(first, first),
-                () -> assertNotEquals(first, second),
-                () -> assertNotEquals(first, null),
-                () -> assertNotEquals(first, first.getId()),
+                () -> assertTrue(
+                        equality.test(first),
+                        "A igualdade deve ser reflexiva"
+                ),
+                () -> assertNotSame(first, restored),
+                () -> assertTrue(
+                        equality.test(restored),
+                        "Agendamentos com a mesma identidade devem ser iguais"
+                ),
+                () -> assertEquals(restored, first),
+                () -> assertFalse(
+                        equality.test(second),
+                        "Identidades diferentes nao devem ser iguais"
+                ),
+                () -> assertFalse(equality.test(null)),
+                () -> assertFalse(equality.test(first.getId())),
                 () -> assertEquals(
                         first.hashCode(),
-                        first.hashCode()
+                        restored.hashCode()
                 )
         );
     }

@@ -7,6 +7,8 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.util.function.Predicate;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Número da conta bancária")
@@ -60,16 +62,19 @@ class AccountNumberTest {
         AccountNumber third =
                 new AccountNumber("0987654321");
 
+        Predicate<Object> equality = first::equals;
+
         assertAll(
-                () -> assertEquals(first, first),
-                () -> assertEquals(first, second),
+                () -> assertTrue(equality.test(first)),
+                () -> assertTrue(equality.test(second)),
+                () -> assertEquals(second, first),
                 () -> assertEquals(
                         first.hashCode(),
                         second.hashCode()
                 ),
-                () -> assertNotEquals(first, third),
-                () -> assertNotEquals(first, null),
-                () -> assertNotEquals(first, "1234567890")
+                () -> assertFalse(equality.test(third)),
+                () -> assertFalse(equality.test(null)),
+                () -> assertFalse(equality.test("1234567890"))
         );
     }
 }
