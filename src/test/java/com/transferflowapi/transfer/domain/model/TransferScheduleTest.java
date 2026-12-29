@@ -120,11 +120,13 @@ class TransferScheduleTest {
     @DisplayName("Deve rejeitar contas de origem e destino iguais")
     void shouldRejectEqualAccounts() {
 
+        AccountNumber sameAccount = new AccountNumber("0001234567");
+
         assertThrows(
                 InvalidTransferException.class,
                 () -> TransferSchedule.create(
                         sourceAccount,
-                        new AccountNumber("0001234567"),
+                        sameAccount,
                         transferAmount,
                         currentDate,
                         clock,
@@ -171,13 +173,15 @@ class TransferScheduleTest {
     @DisplayName("Deve rejeitar agendamento sem taxa aplicável")
     void shouldRejectScheduleWithoutApplicableFee() {
 
+        LocalDate transferDate = currentDate.plusDays(51);
+
         assertThrows(
                 FeeNotApplicableException.class,
                 () -> TransferSchedule.create(
                         sourceAccount,
                         destinationAccount,
                         transferAmount,
-                        currentDate.plusDays(51),
+                        transferDate,
                         clock,
                         feeCalculator
                 )
@@ -188,13 +192,15 @@ class TransferScheduleTest {
     @DisplayName("Deve rejeitar agendamento para data passada")
     void shouldRejectPastTransferSchedule() {
 
+        LocalDate transferDate = currentDate.minusDays(1);
+
         assertThrows(
                 InvalidTransferException.class,
                 () -> TransferSchedule.create(
                         sourceAccount,
                         destinationAccount,
                         transferAmount,
-                        currentDate.minusDays(1),
+                        transferDate,
                         clock,
                         feeCalculator
                 )

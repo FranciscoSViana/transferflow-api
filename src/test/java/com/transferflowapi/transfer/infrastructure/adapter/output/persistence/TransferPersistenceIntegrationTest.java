@@ -152,11 +152,11 @@ class TransferPersistenceIntegrationTest {
         List<TransferSchedule> transfers =
                 transferRepository.findAll();
 
+        TransferSchedule transfer = createTransfer("100.00", 0);
+
         assertThrows(
                 UnsupportedOperationException.class,
-                () -> transfers.add(
-                        createTransfer("100.00", 0)
-                )
+                () -> transfers.add(transfer)
         );
     }
 

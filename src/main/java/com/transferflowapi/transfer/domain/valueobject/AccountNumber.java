@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 public final class AccountNumber {
 
     private static final Pattern ACCOUNT_NUMBER_PATTERN =
-            Pattern.compile("[0-9]{10}");
+            Pattern.compile("\\d{10}");
 
     private final String number;
 

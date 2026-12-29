@@ -104,12 +104,11 @@ class TransferScheduleRestoreTest {
     @DisplayName("Deve rejeitar valores históricos de taxa inválidos")
     void shouldRejectInvalidHistoricalFee(String value) {
 
+        BigDecimal fee = new BigDecimal(value);
+
         assertThrows(
                 InvalidTransferException.class,
-                () -> restore(
-                        new BigDecimal(value),
-                        TRANSFER_DATE
-                )
+                () -> restore(fee, TRANSFER_DATE)
         );
     }
 
@@ -117,12 +116,12 @@ class TransferScheduleRestoreTest {
     @DisplayName("Deve rejeitar data histórica inconsistente")
     void shouldRejectInvalidHistoricalDate() {
 
+        BigDecimal fee = new BigDecimal("12.00");
+        LocalDate transferDate = SCHEDULE_DATE.minusDays(1);
+
         assertThrows(
                 InvalidTransferException.class,
-                () -> restore(
-                        new BigDecimal("12.00"),
-                        SCHEDULE_DATE.minusDays(1)
-                )
+                () -> restore(fee, transferDate)
         );
     }
 

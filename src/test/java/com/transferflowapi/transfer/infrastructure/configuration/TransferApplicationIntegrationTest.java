@@ -225,11 +225,11 @@ class TransferApplicationIntegrationTest {
 
         long initialCount = jpaRepository.count();
 
+        CreateTransferCommand command = createCommand(51);
+
         assertThrows(
                 FeeNotApplicableException.class,
-                () -> createTransfer.execute(
-                        createCommand(51)
-                )
+                () -> createTransfer.execute(command)
         );
 
         assertEquals(
@@ -244,11 +244,11 @@ class TransferApplicationIntegrationTest {
 
         long initialCount = jpaRepository.count();
 
+        CreateTransferCommand command = createCommand(-1);
+
         assertThrows(
                 InvalidTransferException.class,
-                () -> createTransfer.execute(
-                        createCommand(-1)
-                )
+                () -> createTransfer.execute(command)
         );
 
         assertEquals(
@@ -286,11 +286,11 @@ class TransferApplicationIntegrationTest {
     @DisplayName("Deve informar agendamento inexistente")
     void shouldRejectUnknownTransfer() {
 
+        UUID transferId = UUID.randomUUID();
+
         assertThrows(
                 TransferNotFoundException.class,
-                () -> findTransfer.execute(
-                        UUID.randomUUID()
-                )
+                () -> findTransfer.execute(transferId)
         );
     }
 

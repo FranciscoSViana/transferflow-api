@@ -108,12 +108,14 @@ class TransferFeeCalculatorTest {
                         new BigDecimal("1000.00")
                 );
 
+        LocalDate transferDate = scheduleDate.plusDays(daysInAdvance);
+
         assertThrows(
                 FeeNotApplicableException.class,
                 () -> calculator.calculate(
                         transferAmount,
                         scheduleDate,
-                        scheduleDate.plusDays(daysInAdvance)
+                        transferDate
                 )
         );
     }
@@ -128,12 +130,14 @@ class TransferFeeCalculatorTest {
                         new BigDecimal("1000.00")
                 );
 
+        LocalDate transferDate = scheduleDate.plusDays(daysInAdvance);
+
         assertThrows(
                 InvalidTransferException.class,
                 () -> calculator.calculate(
                         transferAmount,
                         scheduleDate,
-                        scheduleDate.plusDays(daysInAdvance)
+                        transferDate
                 )
         );
     }

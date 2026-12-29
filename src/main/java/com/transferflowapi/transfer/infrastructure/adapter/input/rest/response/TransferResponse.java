@@ -1,5 +1,6 @@
 package com.transferflowapi.transfer.infrastructure.adapter.input.rest.response;
 
+import com.transferflowapi.transfer.application.result.TransferResult;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.math.BigDecimal;
@@ -85,23 +86,16 @@ public final class TransferResponse {
     private final LocalDate scheduleDate;
 
     public TransferResponse(
-            UUID id,
-            String sourceAccount,
-            String destinationAccount,
-            BigDecimal transferAmount,
-            BigDecimal feeAmount,
-            BigDecimal totalAmount,
-            LocalDate transferDate,
-            LocalDate scheduleDate
+            TransferResult result
     ) {
-        this.id = id;
-        this.sourceAccount = sourceAccount;
-        this.destinationAccount = destinationAccount;
-        this.transferAmount = transferAmount;
-        this.feeAmount = feeAmount;
-        this.totalAmount = totalAmount;
-        this.transferDate = transferDate;
-        this.scheduleDate = scheduleDate;
+        this.id = result.getId();
+        this.sourceAccount = result.getSourceAccount();
+        this.destinationAccount = result.getDestinationAccount();
+        this.transferAmount = result.getTransferAmount();
+        this.feeAmount = result.getFeeAmount();
+        this.totalAmount = result.getTotalAmount();
+        this.transferDate = result.getTransferDate();
+        this.scheduleDate = result.getScheduleDate();
     }
 
     public UUID getId() {

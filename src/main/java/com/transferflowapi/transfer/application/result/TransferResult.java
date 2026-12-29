@@ -19,23 +19,16 @@ public final class TransferResult {
     private final LocalDate scheduleDate;
 
     private TransferResult(
-            UUID id,
-            String sourceAccount,
-            String destinationAccount,
-            BigDecimal transferAmount,
-            BigDecimal feeAmount,
-            BigDecimal totalAmount,
-            LocalDate transferDate,
-            LocalDate scheduleDate
+            TransferSchedule transferSchedule
     ) {
-        this.id = id;
-        this.sourceAccount = sourceAccount;
-        this.destinationAccount = destinationAccount;
-        this.transferAmount = transferAmount;
-        this.feeAmount = feeAmount;
-        this.totalAmount = totalAmount;
-        this.transferDate = transferDate;
-        this.scheduleDate = scheduleDate;
+        this.id = transferSchedule.getId();
+        this.sourceAccount = transferSchedule.getSourceAccount().getNumber();
+        this.destinationAccount = transferSchedule.getDestinationAccount().getNumber();
+        this.transferAmount = transferSchedule.getTransferAmount().getAmount();
+        this.feeAmount = transferSchedule.getFeeAmount();
+        this.totalAmount = transferSchedule.getTotalAmount();
+        this.transferDate = transferSchedule.getTransferDate();
+        this.scheduleDate = transferSchedule.getScheduleDate();
     }
 
     public static TransferResult from(
@@ -47,16 +40,7 @@ public final class TransferResult {
                 "O agendamento é obrigatório."
         );
 
-        return new TransferResult(
-                transferSchedule.getId(),
-                transferSchedule.getSourceAccount().getNumber(),
-                transferSchedule.getDestinationAccount().getNumber(),
-                transferSchedule.getTransferAmount().getAmount(),
-                transferSchedule.getFeeAmount(),
-                transferSchedule.getTotalAmount(),
-                transferSchedule.getTransferDate(),
-                transferSchedule.getScheduleDate()
-        );
+        return new TransferResult(transferSchedule);
     }
 
     public UUID getId() {

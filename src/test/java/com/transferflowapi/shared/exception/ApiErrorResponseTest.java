@@ -124,13 +124,14 @@ class ApiErrorResponseTest {
                         INSTANCE
                 );
 
+        List<FieldErrorResponse> errors = response.getErrors();
+        FieldErrorResponse fieldError = new FieldErrorResponse(
+                "transferAmount",
+                "Campo inválido."
+        );
+
         assertThatThrownBy(
-                () -> response.getErrors().add(
-                        new FieldErrorResponse(
-                                "transferAmount",
-                                "Campo inválido."
-                        )
-                )
+                () -> errors.add(fieldError)
         ).isInstanceOf(
                 UnsupportedOperationException.class
         );

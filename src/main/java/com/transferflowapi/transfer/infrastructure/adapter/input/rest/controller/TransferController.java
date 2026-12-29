@@ -19,7 +19,6 @@ import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -93,79 +92,77 @@ public class TransferController {
                     + "A data de agendamento e a taxa são determinadas pelo servidor. "
                     + "A operação não realiza movimentação financeira real."
     )
-    @ApiResponses({
-            @ApiResponse(
-                    responseCode = "201",
-                    description = "Agendamento criado com sucesso.",
-                    headers = @Header(
-                            name = "Location",
-                            description = "URI do agendamento criado.",
-                            schema = @Schema(
-                                    type = "string",
-                                    format = "uri"
-                            )
-                    ),
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = TransferResponse.class
-                            )
+    @ApiResponse(
+            responseCode = "201",
+            description = "Agendamento criado com sucesso.",
+            headers = @Header(
+                    name = "Location",
+                    description = "URI do agendamento criado.",
+                    schema = @Schema(
+                            type = "string",
+                            format = "uri"
                     )
             ),
-            @ApiResponse(
-                    responseCode = "400",
-                    description = "Dados inválidos ou corpo da requisição incorreto.",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = ApiErrorResponse.class
-                            )
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "406",
-                    description = "Formato de resposta não aceito.",
-                    content = @Content
-            ),
-            @ApiResponse(
-                    responseCode = "415",
-                    description = "Formato de conteúdo não suportado.",
-                    headers = @Header(
-                            name = "Accept",
-                            description = "Formatos de conteúdo suportados.",
-                            schema = @Schema(
-                                    type = "string",
-                                    example = "application/json"
-                            )
-                    ),
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = ApiErrorResponse.class
-                            )
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "422",
-                    description = "Não existe taxa aplicável ao prazo informado.",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = ApiErrorResponse.class
-                            )
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "500",
-                    description = "Erro interno inesperado.",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = ApiErrorResponse.class
-                            )
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = TransferResponse.class
                     )
             )
-    })
+    )
+    @ApiResponse(
+            responseCode = "400",
+            description = "Dados inválidos ou corpo da requisição incorreto.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = ApiErrorResponse.class
+                    )
+            )
+    )
+    @ApiResponse(
+            responseCode = "406",
+            description = "Formato de resposta não aceito.",
+            content = @Content
+    )
+    @ApiResponse(
+            responseCode = "415",
+            description = "Formato de conteúdo não suportado.",
+            headers = @Header(
+                    name = "Accept",
+                    description = "Formatos de conteúdo suportados.",
+                    schema = @Schema(
+                            type = "string",
+                            example = "application/json"
+                    )
+            ),
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = ApiErrorResponse.class
+                    )
+            )
+    )
+    @ApiResponse(
+            responseCode = "422",
+            description = "Não existe taxa aplicável ao prazo informado.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = ApiErrorResponse.class
+                    )
+            )
+    )
+    @ApiResponse(
+            responseCode = "500",
+            description = "Erro interno inesperado.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = ApiErrorResponse.class
+                    )
+            )
+    )
     @PostMapping(
             consumes = MediaType.APPLICATION_JSON_VALUE
     )
@@ -198,35 +195,33 @@ public class TransferController {
                     + "ordenados pela data de agendamento em ordem decrescente. "
                     + "Retorna uma lista vazia quando não existem registros."
     )
-    @ApiResponses({
-            @ApiResponse(
-                    responseCode = "200",
-                    description = "Extrato consultado com sucesso.",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            array = @ArraySchema(
-                                    schema = @Schema(
-                                            implementation = TransferResponse.class
-                                    )
-                            )
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "406",
-                    description = "Formato de resposta não aceito.",
-                    content = @Content
-            ),
-            @ApiResponse(
-                    responseCode = "500",
-                    description = "Erro interno inesperado.",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+    @ApiResponse(
+            responseCode = "200",
+            description = "Extrato consultado com sucesso.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    array = @ArraySchema(
                             schema = @Schema(
-                                    implementation = ApiErrorResponse.class
+                                    implementation = TransferResponse.class
                             )
                     )
             )
-    })
+    )
+    @ApiResponse(
+            responseCode = "406",
+            description = "Formato de resposta não aceito.",
+            content = @Content
+    )
+    @ApiResponse(
+            responseCode = "500",
+            description = "Erro interno inesperado.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = ApiErrorResponse.class
+                    )
+            )
+    )
     @GetMapping
     public ResponseEntity<List<TransferResponse>> listTransfers() {
 
@@ -244,53 +239,51 @@ public class TransferController {
             summary = "Consultar agendamento por identificador",
             description = "Localiza um agendamento pelo seu identificador UUID."
     )
-    @ApiResponses({
-            @ApiResponse(
-                    responseCode = "200",
-                    description = "Agendamento encontrado.",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = TransferResponse.class
-                            )
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "400",
-                    description = "Identificador com formato inválido.",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = ApiErrorResponse.class
-                            )
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "404",
-                    description = "Agendamento não encontrado.",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = ApiErrorResponse.class
-                            )
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "406",
-                    description = "Formato de resposta não aceito.",
-                    content = @Content
-            ),
-            @ApiResponse(
-                    responseCode = "500",
-                    description = "Erro interno inesperado.",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = ApiErrorResponse.class
-                            )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Agendamento encontrado.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = TransferResponse.class
                     )
             )
-    })
+    )
+    @ApiResponse(
+            responseCode = "400",
+            description = "Identificador com formato inválido.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = ApiErrorResponse.class
+                    )
+            )
+    )
+    @ApiResponse(
+            responseCode = "404",
+            description = "Agendamento não encontrado.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = ApiErrorResponse.class
+                    )
+            )
+    )
+    @ApiResponse(
+            responseCode = "406",
+            description = "Formato de resposta não aceito.",
+            content = @Content
+    )
+    @ApiResponse(
+            responseCode = "500",
+            description = "Erro interno inesperado.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = ApiErrorResponse.class
+                    )
+            )
+    )
     @GetMapping("/{id}")
     public ResponseEntity<TransferResponse> findTransfer(
             @Parameter(
@@ -316,71 +309,69 @@ public class TransferController {
                     + "e o valor total da transferência. "
                     + "A simulação não cria registros no banco de dados."
     )
-    @ApiResponses({
-            @ApiResponse(
-                    responseCode = "200",
-                    description = "Simulação realizada com sucesso.",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = TransferFeeSimulationResponse.class
-                            )
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "400",
-                    description = "Dados inválidos ou corpo da requisição incorreto.",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = ApiErrorResponse.class
-                            )
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "406",
-                    description = "Formato de resposta não aceito.",
-                    content = @Content
-            ),
-            @ApiResponse(
-                    responseCode = "415",
-                    description = "Formato de conteúdo não suportado.",
-                    headers = @Header(
-                            name = "Accept",
-                            description = "Formatos de conteúdo suportados.",
-                            schema = @Schema(
-                                    type = "string",
-                                    example = "application/json"
-                            )
-                    ),
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = ApiErrorResponse.class
-                            )
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "422",
-                    description = "Não existe taxa aplicável ao prazo informado.",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = ApiErrorResponse.class
-                            )
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "500",
-                    description = "Erro interno inesperado.",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
-                            schema = @Schema(
-                                    implementation = ApiErrorResponse.class
-                            )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Simulação realizada com sucesso.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = TransferFeeSimulationResponse.class
                     )
             )
-    })
+    )
+    @ApiResponse(
+            responseCode = "400",
+            description = "Dados inválidos ou corpo da requisição incorreto.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = ApiErrorResponse.class
+                    )
+            )
+    )
+    @ApiResponse(
+            responseCode = "406",
+            description = "Formato de resposta não aceito.",
+            content = @Content
+    )
+    @ApiResponse(
+            responseCode = "415",
+            description = "Formato de conteúdo não suportado.",
+            headers = @Header(
+                    name = "Accept",
+                    description = "Formatos de conteúdo suportados.",
+                    schema = @Schema(
+                            type = "string",
+                            example = "application/json"
+                    )
+            ),
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = ApiErrorResponse.class
+                    )
+            )
+    )
+    @ApiResponse(
+            responseCode = "422",
+            description = "Não existe taxa aplicável ao prazo informado.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = ApiErrorResponse.class
+                    )
+            )
+    )
+    @ApiResponse(
+            responseCode = "500",
+            description = "Erro interno inesperado.",
+            content = @Content(
+                    mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE,
+                    schema = @Schema(
+                            implementation = ApiErrorResponse.class
+                    )
+            )
+    )
     @PostMapping(
             value = "/simulation",
             consumes = MediaType.APPLICATION_JSON_VALUE

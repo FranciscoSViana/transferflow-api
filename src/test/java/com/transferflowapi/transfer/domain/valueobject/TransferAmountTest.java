@@ -51,11 +51,11 @@ class TransferAmountTest {
     @DisplayName("Deve rejeitar valores inválidos")
     void shouldRejectInvalidTransferAmount(String input) {
 
+        BigDecimal amount = new BigDecimal(input);
+
         assertThrows(
                 InvalidTransferException.class,
-                () -> new TransferAmount(
-                        new BigDecimal(input)
-                )
+                () -> new TransferAmount(amount)
         );
     }
 

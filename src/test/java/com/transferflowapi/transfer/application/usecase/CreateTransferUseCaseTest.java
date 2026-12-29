@@ -318,11 +318,11 @@ class CreateTransferUseCaseTest {
     @DisplayName("Não deve persistir data de transferência nula")
     void shouldRejectNullTransferDate() {
 
+        CreateTransferCommand command = createValidCommand(null);
+
         assertThrows(
                 InvalidTransferException.class,
-                () -> useCase.execute(
-                        createValidCommand(null)
-                )
+                () -> useCase.execute(command)
         );
 
         verifyNoInteractions(
@@ -334,13 +334,12 @@ class CreateTransferUseCaseTest {
     @DisplayName("Não deve persistir transferência para data passada")
     void shouldRejectPastTransferDate() {
 
+        CreateTransferCommand command =
+                createValidCommand(currentDate.minusDays(1));
+
         assertThrows(
                 InvalidTransferException.class,
-                () -> useCase.execute(
-                        createValidCommand(
-                                currentDate.minusDays(1)
-                        )
-                )
+                () -> useCase.execute(command)
         );
 
         verifyNoInteractions(
@@ -355,15 +354,12 @@ class CreateTransferUseCaseTest {
             long daysInAdvance
     ) {
 
+        CreateTransferCommand command =
+                createValidCommand(currentDate.plusDays(daysInAdvance));
+
         assertThrows(
                 FeeNotApplicableException.class,
-                () -> useCase.execute(
-                        createValidCommand(
-                                currentDate.plusDays(
-                                        daysInAdvance
-                                )
-                        )
-                )
+                () -> useCase.execute(command)
         );
 
         verifyNoInteractions(
@@ -386,14 +382,13 @@ class CreateTransferUseCaseTest {
                 )
         ).thenThrow(persistenceFailure);
 
+        CreateTransferCommand command =
+                createValidCommand(currentDate);
+
         IllegalStateException exception =
                 assertThrows(
                         IllegalStateException.class,
-                        () -> useCase.execute(
-                                createValidCommand(
-                                        currentDate
-                                )
-                        )
+                        () -> useCase.execute(command)
                 );
 
         assertSame(

@@ -55,16 +55,7 @@ public final class TransferRestMapper {
                 "O resultado do agendamento é obrigatório."
         );
 
-        return new TransferResponse(
-                result.getId(),
-                result.getSourceAccount(),
-                result.getDestinationAccount(),
-                result.getTransferAmount(),
-                result.getFeeAmount(),
-                result.getTotalAmount(),
-                result.getTransferDate(),
-                result.getScheduleDate()
-        );
+        return new TransferResponse(result);
     }
 
     public TransferFeeSimulationResponse toResponse(
@@ -75,16 +66,7 @@ public final class TransferRestMapper {
                 "O resultado da simulação é obrigatório."
         );
 
-        return new TransferFeeSimulationResponse(
-                result.getTransferAmount(),
-                result.getFeeAmount(),
-                result.getTotalAmount(),
-                result.getFixedFee(),
-                result.getPercentageRate(),
-                result.getDaysInAdvance(),
-                result.getTransferDate(),
-                result.getScheduleDate()
-        );
+        return new TransferFeeSimulationResponse(result);
     }
 
     public List<TransferResponse> toResponseList(

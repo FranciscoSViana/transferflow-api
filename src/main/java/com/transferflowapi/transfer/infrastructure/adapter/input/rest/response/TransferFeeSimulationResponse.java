@@ -1,5 +1,6 @@
 package com.transferflowapi.transfer.infrastructure.adapter.input.rest.response;
 
+import com.transferflowapi.transfer.application.result.TransferFeeSimulationResult;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.math.BigDecimal;
@@ -79,23 +80,16 @@ public final class TransferFeeSimulationResponse {
     private final LocalDate scheduleDate;
 
     public TransferFeeSimulationResponse(
-            BigDecimal transferAmount,
-            BigDecimal feeAmount,
-            BigDecimal totalAmount,
-            BigDecimal fixedFee,
-            BigDecimal percentageRate,
-            long daysInAdvance,
-            LocalDate transferDate,
-            LocalDate scheduleDate
+            TransferFeeSimulationResult result
     ) {
-        this.transferAmount = transferAmount;
-        this.feeAmount = feeAmount;
-        this.totalAmount = totalAmount;
-        this.fixedFee = fixedFee;
-        this.percentageRate = percentageRate;
-        this.daysInAdvance = daysInAdvance;
-        this.transferDate = transferDate;
-        this.scheduleDate = scheduleDate;
+        this.transferAmount = result.getTransferAmount();
+        this.feeAmount = result.getFeeAmount();
+        this.totalAmount = result.getTotalAmount();
+        this.fixedFee = result.getFixedFee();
+        this.percentageRate = result.getPercentageRate();
+        this.daysInAdvance = result.getDaysInAdvance();
+        this.transferDate = result.getTransferDate();
+        this.scheduleDate = result.getScheduleDate();
     }
 
     public BigDecimal getTransferAmount() {
